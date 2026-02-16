@@ -2,7 +2,7 @@ import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { type Quote, type QuoteInput } from '@shared';
 import { quotes } from './quotes';
-import { ApiError } from './utils/ApiError';
+import { ApiError } from '../../shared/utils/ApiError';
 import { errorHandler } from './middlewares/errorHandler';
 
 const app = express();
@@ -14,9 +14,7 @@ app.use(express.json());
 // API 엔드포인트: 랜덤 명언 가져오기
 app.get('/api/quote', (_req: Request, res: Response) => {
   const randomIndex = Math.floor(Math.random() * quotes.length);
-  const randomQuote = quotes[randomIndex];
-  
-  console.log(`[Server] 명언 전송됨: ID ${randomQuote.id}`);
+  const randomQuote = quotes[randomIndex];  
   res.json(randomQuote);
 });
 
@@ -30,8 +28,6 @@ app.post('/api/quote', (req: Request<{}, {}, QuoteInput>, res: Response, next: N
 
   const newQuote: Quote = { id: quotes.length + 1, text, author };
   quotes.push(newQuote);
-  
-  console.log(`[Server] 새 명언 추가됨: ${text}`);
   res.status(201).json(newQuote);
 });
 
